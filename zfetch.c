@@ -159,7 +159,7 @@ static const char *logo_linux[] = {
     C3 "  / " C7 "__  " C3 "\\",
     C3 " ( " C7 "/  \\ " C3 "/|",
     C3 "_/\\ " C7 "__)/" C3 "_)",
-    C3 "\\/  " C3 "-____\\/",
+    C3 "\\/" C3 "-____\\/",
     NULL
 };
 
@@ -1070,15 +1070,15 @@ static void system_fetcher(const char **logo, const line_t *lines, size_t line_c
 }
 
 void print_usage(const char *name) {
-    printf("%s - minimalistic system fetcher for Linux platform.\n"
+    printf("%s - minimalistic system fetcher for Linux platform.\n\n"
            "Available options:\n"
            "-l, --logo       | Manually specify the logo\n"
            "-c, --config     | Specify a configuration file\n"
            "-a, --list-logos | List available logos\n"
            "-s, --list-opts  | Show which options are enable and which are not\n"
            "-h, --help       | Show this helper\n\n"
-           "Project homepage: https://github.com/ceticamarco/zfetch\n"
-           "                  https://git.marcocetica.com/marco/zfetch\n", name);
+           "Project homepage: https://github.com/ceticamarco/zfetch\n",
+           name);
 }
 
 int main(int argc, char **argv) {
@@ -1118,10 +1118,10 @@ int main(int argc, char **argv) {
             list_opts = true;
             break;
         case 'h':
-            print_usage(*(argv + 0));
+            print_usage(*argv);
             return 0;
         default:
-            print_usage(*(argv + 0));
+            print_usage(*argv);
             return 1;
         }
     }

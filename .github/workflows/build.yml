@@ -10,5 +10,5 @@ jobs:
       - name: Install Clang
         run: sudo apt update && sudo apt install -y clang
 
-      - name: Build Datum
-        run: clang zfetch.c -Wall -Wextra -Werror -pedantic-errors -fstack-protector-all -fsanitize=undefined -fsanitize=address -Wwrite-strings -o zfetch
+      - name: Build zFetch
+        run: make

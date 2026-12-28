@@ -1,11 +1,29 @@
 TARGET = zfetch
-CC = clang
-CFLAGS = -Wall -Wextra -Werror -pedantic-errors -Wwrite-strings -std=c99 -O3
+DEV_TARGET = $(TARGET)-dev
+SRC = zfetch.c
 
-all: clean $(TARGET)
+CC = cc
+WARNINGS = -Wall -Wextra -Werror -pedantic-errors -Wwrite-strings
+CFLAGS = $(WARNINGS) -std=c99
+SAN = address,undefined
 
-$(TARGET): zfetch.c
-	$(CC) $(CFLAGS) $^ -o $@
+PROD_FLAGS = -O3
+DEV_FLAGS = -O1 -g -fno-omit-frame-pointer \
+			-fsanitize=$(SAN) -fno-sanitize-recover=all
+
+.PHONY: all prod dev clean
+
+all: prod
+
+prod: $(TARGET)
+
+dev: $(DEV_TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) $(PROD_FLAGS) $^ -o $@
+
+$(DEV_TARGET): $(SRC)
+	$(CC) $(CFLAGS) $(DEV_FLAGS) $^ -o $@
 
 clean:
-	rm -f *.o *.a $(TARGET)
+	rm -f *.o *.a $(TARGET) $(DEV_TARGET)
